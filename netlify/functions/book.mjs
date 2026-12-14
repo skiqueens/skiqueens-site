@@ -8,7 +8,8 @@ export default async (req) => {
   const p = PROVIDERS[b.provider];
   if (!p) return json({ error: 'Unknown provider' }, 400);
   if (!p.dates.includes(b.date) || b.date < todayParis()) return json({ error: 'This date is no longer available.' }, 409);
-  if (!p.slots[b.slot]) return json({ error: 'Please choose morning or evening.' }, 400);
+  const slots = (p.slotsByDate && p.slotsByDate[b.date]) || p.slots;
+  if (!slots[b.slot]) return json({ error: 'Please choose a time.' }, 400);
   const svc = p.services[b.service];
   if (!svc) return json({ error: 'Please choose a service.' }, 400);
 
@@ -21,7 +22,7 @@ export default async (req) => {
 
   const site = process.env.URL || 'https://skiqueens.co.uk';
   const day = new Date(b.date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
-  const when = `${day} · ${p.slots[b.slot]}`;
+  const when = `${day} · ${slots[b.slot]}`;
   const exp = Math.floor(now / 1000) + 31 * 60; // Stripe minimum is 30 minutes
   const f = new URLSearchParams({
     mode: 'payment',

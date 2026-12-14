@@ -5,9 +5,13 @@ export const PROVIDERS = {
   'makeup-1': {
     name: 'Katerina', // internal only — never shown to guests
     public: 'your Ski Queens make-up artist',
+    // Shared with the client only in the confirmation email after payment.
+    contact: { name: 'Katerina', phone: '', email: '' }, // TODO: add her phone number and email
     category: 'Make-up',
-    dates: ['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26'],
+    dates: ['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-31'],
     slots: { morning: 'Morning', evening: 'Evening' },
+    // Dates with their own slots instead of morning/evening.
+    slotsByDate: { '2026-12-31': { '1800': '18:00' } },
     services: {
       day:      { name: 'Day make-up',             amount: 22000 },
       evening:  { name: 'Evening make-up',         amount: 27000 },

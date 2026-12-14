@@ -1,6 +1,7 @@
 import { getStore } from '@netlify/blobs';
 import crypto from 'node:crypto';
 import { json } from './_providers.mjs';
+import { sendBookingEmails } from './_email.mjs';
 
 // Stripe webhook: checkout.session.completed -> slot booked; checkout.session.expired -> hold released.
 // If two guests ever pay for the same slot, the second payment is refunded automatically.
@@ -39,6 +40,16 @@ export default async (req) => {
       name: s.customer_details && s.customer_details.name, email: s.customer_details && s.customer_details.email,
       phone: s.customer_details && s.customer_details.phone, details, service: s.metadata.service, when: s.metadata.when
     });
+    const [provider, , slot] = key.split('/');
+    const day = s.metadata.when.split(' · ')[0];
+    try {
+      await sendBookingEmails({
+        provider, service: s.metadata.service, date: day, slot: s.metadata.when.split(' · ')[1] || slot,
+        name: s.customer_details && s.customer_details.name, email: s.customer_details && s.customer_details.email,
+        phone: s.customer_details && s.customer_details.phone, details, paid: s.amount_total,
+        ref: 'SQ-' + s.id.slice(-8).toUpperCase()
+      });
+    } catch (err) { console.error('Booking email failed', err && err.message); }
   }
   if (ev.type === 'checkout.session.expired' && rec && rec.status === 'held' && rec.session === s.id) await store.delete(key);
   return json({ ok: true });

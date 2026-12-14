@@ -430,6 +430,7 @@ footer ul a:hover{color:var(--wine)}
 .bk[hidden]{display:none}
 .bk-day{font-family:var(--display);font-size:1.25rem;color:var(--ink);margin:0}
 .bk-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk-slots.one{grid-template-columns:1fr}
 .bk-slot{border:1px solid var(--burgundy);background:var(--white);color:var(--burgundy);padding:12px 6px;font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .bk-slot small{display:block;font-size:.56rem;margin-top:3px;text-transform:uppercase}
 .bk-slot.sel{background:var(--burgundy);color:var(--white)}
@@ -445,6 +446,12 @@ footer ul a:hover{color:var(--wine)}
 .bk-msg:empty{display:none}
 .bk-ask{align-self:flex-start;background:none;border:0;padding:0;font-size:.62rem}
 .bk-note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:var(--burgundy);color:var(--white);padding:16px 22px;width:calc(100% - 30px);max-width:520px;box-sizing:border-box;font-size:.88rem;line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.bk-note p{margin:0}
+.bk-note.ok{top:50%;bottom:auto;transform:translate(-50%,-50%);max-width:420px;padding:0 0 22px;text-align:center;background:var(--white);color:var(--ink);box-shadow:0 0 0 100vmax rgba(20,8,10,.45),0 20px 50px rgba(0,0,0,.25)}
+.bk-note.ok img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;margin-bottom:18px}
+.bk-note.ok .bk-note-h{font-family:var(--display);font-size:2rem;color:var(--burgundy);margin-bottom:6px}
+.bk-note.ok p{padding:0 24px}
+.bk-note.ok button{color:var(--burgundy);margin:14px auto 0}
 .bk-note button{background:none;border:0;color:#E3C9CC;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;padding:0;cursor:pointer;display:block}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
@@ -1494,7 +1501,7 @@ footer ul a:hover{color:var(--wine)}
     'Nannies':{unit:'Per day',list:[['Anastasia','Private nanny in Courchevel, caring for your little ones at the chalet while you ski. Daytime and evening care, by the day or for your whole stay.',1,'images/site/s-anastasia.jpg'],['Julia','Private nanny on the slopes and at the chalet — playtime in the snow, chairlift outings and gentle evening routines, so the little ones have their own Alpine adventure while you ski.',1,'images/site/s-julia.jpg']]},
     'Ski instructors':{unit:'Private lessons',price:'Price on request',list:[['Elisa Vottero','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-elisa.jpg'],['Margherita Ragona','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-margherita.jpg'],['Matilde Casali','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-matilde.jpg'],['Matteo Primo','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-matteo.jpg'],['Nicolò Gatta','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-nicolo.jpg'],['Simone Cianfarani','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-simone.jpg']]},
     'Private chefs':{unit:'Per dinner',list:[['Raphaël Moreau','Private chef working in Courchevel and Val Thorens, cooking at your chalet throughout your stay. Seasonal menus planned with you before arrival — from relaxed breakfasts to candlelit dinners and celebration feasts.',1,'images/site/s-chef-raphael.jpg'],['Martin Dubois','Private chef bringing restaurant-standard cooking to your chalet table. Theatrical, flame-kissed dishes cooked in front of you, intimate tasting menus and long Alpine dinners to share.',1,'images/site/s-chef-martin.jpg'],['Chris Owen','Private chef cooking in chalets across Courchevel, Megève, Chamonix and Méribel. Warm, generous Alpine cooking — from fresh pastries at breakfast to elegant dinners for the whole party.',1,'images/site/s-chef-chris.jpg']]},
-    'Make-up':{unit:'Per session',list:[['Make-up Artist in Courchevel','Make-up at your chalet. Choose a date and a time of day, then book and pay securely. Your artist\u2019s details are sent to you as soon as your booking is confirmed.',1,['images/site/s-makeup-1.jpg','images/site/s-makeup-2.jpg','images/site/s-makeup-3.jpg','images/site/s-makeup-4.jpg'],0,['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26'],[['Day make-up','€220'],['Evening make-up','€270'],['Bridal make-up','€360'],['Bridal trial','€220'],['New Year\u2019s Eve make-up','€360'],['Hair styling, soft waves','Small supplement, on request']],'From €220',{id:'makeup-1',svc:[['day','Day make-up',220],['evening','Evening make-up',270],['bridal','Bridal make-up',360],['trial','Bridal trial',220],['newyear','New Year\u2019s Eve make-up',360]]}]]},
+    'Make-up':{unit:'Per session',list:[['Make-up Artist in Courchevel','Make-up at your chalet. Choose a date and a time of day, then book and pay securely. Your artist\u2019s details are sent to you as soon as your booking is confirmed.',1,['images/site/s-makeup-1.jpg','images/site/s-makeup-2.jpg','images/site/s-makeup-3.jpg','images/site/s-makeup-4.jpg'],0,['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-31'],[['Day make-up','€220'],['Evening make-up','€270'],['Bridal make-up','€360'],['Bridal trial','€220'],['New Year\u2019s Eve make-up','€360'],['Hair styling, soft waves','Small supplement, on request']],'From €220',{id:'makeup-1',slots:{'2026-12-31':[['1800','18:00']]},svc:[['day','Day make-up',220],['evening','Evening make-up',270],['bridal','Bridal make-up',360],['trial','Bridal trial',220],['newyear','New Year\u2019s Eve make-up',360]]}]]},
     /* Bookable provider: dates and prices must match netlify/functions/_providers.mjs (id makeup-1). The artist's name is never shown on the site. */
     'Butlers':{unit:'Per week',list:[['Miranda','Private butler for long stays, and available for the full season. Discreet house management, unpacking, reservations and seamless daily service at your chalet.',1,'images/site/s-butler-miranda.jpg'],['Jeremy','Private butler for chalet stays, from a week to the whole season. Calm, polished service — welcoming guests, running the house and taking care of every detail, day and night.',1,'images/site/s-butler-jeremy.jpg']]}
   };
@@ -1513,6 +1520,7 @@ footer ul a:hover{color:var(--wine)}
   var TERMS='Cancellation: more than 7 days before your booking, full refund. 2 to 7 days before, 50% refund. Within 48 hours, no refund. If your artist has to cancel, you receive a full refund and we will do our best to find you a replacement.';
   function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
   function longDay(s){return new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+  function slotsFor(bk,s){return (bk.slots&&bk.slots[s])||SLOTS}
   function svcCal(c,p){
     var t=new Date();t.setHours(0,0,0,0);var bk=p[8],tk=bk?(TAKEN[bk.id]||{}):{};
     var ds=p[5].filter(function(s){return new Date(s+'T00:00:00')>=t});
@@ -1524,7 +1532,7 @@ footer ul a:hover{color:var(--wine)}
       for(var i=0;i<off;i++)g+='<span></span>';
       for(var d=1;d<=n;d++){var s=iso(new Date(y,m,d)),lbl=new Date(y,m,d).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
         if(ds.indexOf(s)<0){g+='<span class="d">'+d+'</span>';continue}
-        var full=bk&&(tk[s]||[]).length>=SLOTS.length;
+        var full=bk&&(tk[s]||[]).length>=slotsFor(bk,s).length;
         g+=full?'<span class="d full" title="Fully booked">'+d+'</span>':'<button class="d" data-date="'+s+'" data-day="'+esc(c+' · '+p[0]+', '+longDay(s))+'" aria-label="'+lbl+', available">'+d+'</button>'}
       return '<div class="cal"><div class="cal-h"><b>'+first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</b><small>Available dates</small></div><div class="cal-g">'+g+'</div></div>'
     }).join('')+(bk?'<div class="bk" data-pid="'+bk.id+'" hidden></div>':'');
@@ -1532,14 +1540,14 @@ footer ul a:hover{color:var(--wine)}
   function bkPanel(box,p,date){
     var bk=p[8],tk=(TAKEN[bk.id]||{})[date]||[];
     box.innerHTML='<p class="bk-day">'+longDay(date)+'</p>'+
-      '<div class="bk-slots">'+SLOTS.map(function(x){var off=tk.indexOf(x[0])>=0;return '<button type="button" class="bk-slot" data-slot="'+x[0]+'"'+(off?' disabled':'')+'>'+x[1]+(off?'<small>Booked</small>':'')+'</button>'}).join('')+'</div>'+
+      '<div class="bk-slots'+(slotsFor(bk,date).length===1?' one':'')+'">'+slotsFor(bk,date).map(function(x){var off=tk.indexOf(x[0])>=0;return '<button type="button" class="bk-slot" data-slot="'+x[0]+'"'+(off?' disabled':'')+'>'+x[1]+(off?'<small>Booked</small>':'')+'</button>'}).join('')+'</div>'+
       '<label class="bk-l">Service<select class="bk-svc">'+bk.svc.map(function(s){return '<option value="'+s[0]+'" data-eur="'+s[2]+'">'+esc(s[1])+' — €'+s[2]+'</option>'}).join('')+'</select></label>'+
       '<p class="bk-terms">'+TERMS+'</p>'+
       '<label class="bk-ok"><input type="checkbox" class="bk-agree"> I agree to the cancellation terms</label>'+
       '<button type="button" class="book bk-pay" disabled>Book &amp; pay</button>'+
       '<p class="bk-msg" role="status"></p>'+
       '<button type="button" class="bk-ask more">Prefer to ask first? Send an enquiry</button>';
-    box.hidden=false;box.setAttribute('data-date',date);bkSync(box);
+    box.hidden=false;box.setAttribute('data-date',date);var only=box.querySelectorAll('.bk-slot:not([disabled])');if(slotsFor(bk,date).length===1&&only.length===1)only[0].classList.add('sel');bkSync(box);
   }
   function bkSync(box){
     var slot=box.querySelector('.bk-slot.sel'),o=box.querySelector('.bk-svc').selectedOptions[0],ok=box.querySelector('.bk-agree').checked,b=box.querySelector('.bk-pay');
@@ -1592,8 +1600,8 @@ footer ul a:hover{color:var(--wine)}
   document.querySelectorAll('.card[data-cat]').forEach(function(a){a.addEventListener('click',function(){showCat(a.getAttribute('data-cat'))})});
   showCat('Helicopter');
   (function(){var q=new URLSearchParams(location.search).get('booking');if(!q)return;
-    var t=q==='success'?'Thank you — your booking is confirmed and paid. A receipt is on its way, and we will send you your artist\u2019s details shortly.':q==='cancelled'?'Your payment was not completed, so nothing has been charged. You are welcome to choose a slot again whenever you are ready.':'';
-    if(!t)return;var n=document.createElement('div');n.className='bk-note';n.setAttribute('role','status');n.innerHTML=t+'<button type="button">Close</button>';n.querySelector('button').onclick=function(){n.remove()};document.body.appendChild(n);
+    var t=q==='success'?'Your booking is confirmed and paid. Your confirmation, with your artist\u2019s details, is on its way to your inbox.':q==='cancelled'?'Your payment was not completed, so nothing has been charged. You are welcome to choose a slot again whenever you are ready.':'';
+    if(!t)return;var n=document.createElement('div');n.className='bk-note'+(q==='success'?' ok':'');n.setAttribute('role','status');n.innerHTML=(q==='success'?'<img src="images/site/booking-thank-you.jpg" alt=""><p class="bk-note-h">Thank you</p>':'')+'<p>'+t+'</p><button type="button">Close</button>';n.querySelector('button').onclick=function(){n.remove()};document.body.appendChild(n);
     var k=new URLSearchParams(location.search).get('k');if(q==='cancelled'&&k){var tok=null;try{tok=sessionStorage.getItem('sqhold:'+k)}catch(e){}
       if(tok)fetch('/api/release',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k,token:tok})}).then(function(){showCat('Make-up')}).catch(function(){})}
     try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
