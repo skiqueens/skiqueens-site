@@ -1583,7 +1583,7 @@ details.bk-terms p{margin:6px 0 0}
       '<p class="bk-step"><i>3</i>Choose your service</p><label class="bk-l"><span class="sr">Service</span><select class="bk-svc">'+bk.svc.filter(function(s){var only=bk.svcOn&&bk.svcOn[date];if(only)return only.indexOf(s[0])>=0;return !(bk.onlyOn&&bk.onlyOn[s[0]]&&bk.onlyOn[s[0]]!==date)}).map(function(s){return '<option value="'+s[0]+'" data-eur="'+s[2]+'">'+esc(s[1])+' — €'+s[2]+'</option>'}).join('')+'</select></label>'+
       '<details class="bk-terms"><summary>Free cancellation up to 7 days before · <u>Terms</u></summary><p>'+TERMS+'</p></details>'+
       '<label class="bk-ok"><input type="checkbox" class="bk-agree"> I agree to the cancellation terms</label>'+
-      '<p class="bk-next" hidden></p>'+'<button type="button" class="book bk-pay" disabled>Book &amp; pay</button>'+
+      '<button type="button" class="book bk-pay" disabled>Book &amp; pay</button>'+
       '<p class="bk-msg" role="status"></p>'+
       '<button type="button" class="bk-ask more">Prefer to ask first? Send an enquiry</button>';
     box.hidden=false;box.setAttribute('data-date',date);var only=box.querySelectorAll('.bk-slot:not([disabled])');if(slotsFor(bk,date).length===1&&only.length===1)only[0].classList.add('sel');bkSync(box);
@@ -1591,7 +1591,6 @@ details.bk-terms p{margin:6px 0 0}
   function bkSync(box){
     var slot=box.querySelector('.bk-slot.sel'),o=box.querySelector('.bk-svc').selectedOptions[0],ok=box.querySelector('.bk-agree').checked,b=box.querySelector('.bk-pay');
     b.innerHTML='Book &amp; pay €'+o.getAttribute('data-eur');b.disabled=!(slot&&ok);
-    var nx=box.querySelector('.bk-next');if(nx){nx.hidden=!slot;if(slot&&box.getAttribute('data-date')==='2026-12-31')nx.innerHTML='Your date and time, <b>Thursday 31 December at 18:00</b>, are already filled in on the secure payment page.';else if(slot)nx.innerHTML='On the secure payment page, please choose <b>'+esc(longDay(box.getAttribute('data-date')).replace(',','').replace(/ \d{4}$/,''))+'</b> and <b>'+esc(slot.firstChild.textContent==='18:00'?'18:00 (31 December only)':slot.firstChild.textContent)+'</b> from the lists.'}
   }
   function bkReq(p,box){var r={provider:p[8].id,date:box.getAttribute('data-date'),slot:box.querySelector('.bk-slot.sel').getAttribute('data-slot'),service:box.querySelector('.bk-svc').value,token:Math.random().toString(36).slice(2)+Date.now().toString(36)};
     try{sessionStorage.setItem('sqhold:'+r.provider+'/'+r.date+'/'+r.slot,r.token)}catch(e){}return r}
@@ -1620,7 +1619,8 @@ details.bk-terms p{margin:6px 0 0}
     if(pay&&!pay.disabled){
       var r=bkReq(p,box),link=p[8].links&&p[8].links[r.service];
       if(link){pay.disabled=true;pay.textContent='Opening secure payment…';
-        location.href=link+'?client_reference_id='+encodeURIComponent((r.provider+'_'+r.date+'_'+r.slot).replace(/[^A-Za-z0-9_-]/g,'-'));return}
+        var dd=new Date(r.date+'T12:00:00'),ref='Makeup_'+dd.toLocaleDateString('en-GB',{weekday:'short'})+'-'+dd.getDate()+'-'+dd.toLocaleDateString('en-GB',{month:'short'})+'_'+(r.slot==='1800'?'1800':r.slot.charAt(0).toUpperCase()+r.slot.slice(1));
+        location.href=link+'?client_reference_id='+encodeURIComponent(ref.replace(/[^A-Za-z0-9_-]/g,''));return}
       var msg=box.querySelector('.bk-msg');pay.disabled=true;pay.textContent='Opening secure payment…';msg.textContent='';
       fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(bkReq(p,box))})
         .then(function(r){return r.json().then(function(j){return [r.ok,j]})})
