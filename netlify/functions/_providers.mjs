@@ -8,7 +8,7 @@ export const PROVIDERS = {
     // Shared with the client only in the confirmation email after payment.
     contact: { name: 'Katerina', phone: '', email: 'aretinskaya9126@gmail.com' }, // TODO: add her phone number
     category: 'Make-up',
-    dates: ['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-31'],
+    dates: ['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26'],
     slots: { morning: 'Morning', evening: 'Evening' },
     // Dates with their own slots instead of morning/evening.
     slotsByDate: { '2026-12-31': { '1800': '18:00' } },
