@@ -1591,7 +1591,7 @@ details.bk-terms p{margin:6px 0 0}
   function bkSync(box){
     var slot=box.querySelector('.bk-slot.sel'),o=box.querySelector('.bk-svc').selectedOptions[0],ok=box.querySelector('.bk-agree').checked,b=box.querySelector('.bk-pay');
     b.innerHTML='Book &amp; pay €'+o.getAttribute('data-eur');b.disabled=!(slot&&ok);
-    var nx=box.querySelector('.bk-next');if(nx){nx.hidden=!slot;if(slot)nx.innerHTML='On the secure payment page, please enter <b>'+esc(longDay(box.getAttribute('data-date')).replace(/, \d{4}$/,'').replace(/ \d{4}$/,''))+' · '+esc(slot.firstChild.textContent)+'</b> as your booking date and time.'}
+    var nx=box.querySelector('.bk-next');if(nx){nx.hidden=!slot;if(slot)nx.innerHTML='On the secure payment page, please choose <b>'+esc(longDay(box.getAttribute('data-date')).replace(',','').replace(/ \d{4}$/,''))+'</b> and <b>'+esc(slot.firstChild.textContent==='18:00'?'18:00 (31 December only)':slot.firstChild.textContent)+'</b> from the lists.'}
   }
   function bkReq(p,box){var r={provider:p[8].id,date:box.getAttribute('data-date'),slot:box.querySelector('.bk-slot.sel').getAttribute('data-slot'),service:box.querySelector('.bk-svc').value,token:Math.random().toString(36).slice(2)+Date.now().toString(36)};
     try{sessionStorage.setItem('sqhold:'+r.provider+'/'+r.date+'/'+r.slot,r.token)}catch(e){}return r}
