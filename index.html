@@ -425,6 +425,27 @@ footer ul a:hover{color:var(--wine)}
 .cal-g button.d{border:1px solid var(--burgundy);background:var(--white);color:var(--burgundy);cursor:pointer;padding:0}
 .cal-g button.d:hover,.cal-g button.d.sel{background:var(--burgundy);color:var(--white)}
 .cal-none{font-size:.82rem;color:var(--soft)}
+.cal-g .d.full{color:#B5ABA3;text-decoration:line-through}
+.bk{border-top:1px solid var(--line);margin-top:6px;padding-top:16px;display:flex;flex-direction:column;gap:12px;max-width:440px}
+.bk[hidden]{display:none}
+.bk-day{font-family:var(--display);font-size:1.25rem;color:var(--ink);margin:0}
+.bk-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk-slot{border:1px solid var(--burgundy);background:var(--white);color:var(--burgundy);padding:12px 6px;font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.bk-slot small{display:block;font-size:.56rem;margin-top:3px;text-transform:uppercase}
+.bk-slot.sel{background:var(--burgundy);color:var(--white)}
+.bk-slot:disabled{border-color:var(--line);color:#B5ABA3;cursor:not-allowed;text-decoration:line-through}
+.bk-l{display:flex;flex-direction:column;gap:6px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.bk-svc{font-family:var(--sans);font-size:.9rem;padding:11px 10px;border:1px solid var(--line);background:var(--white);color:var(--ink);letter-spacing:0;text-transform:none}
+.bk-terms{font-size:.76rem;line-height:1.6;color:var(--soft);margin:0}
+.bk-ok{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;cursor:pointer}
+.bk-ok input{margin-top:3px;accent-color:var(--burgundy)}
+.bk-pay{width:100%;justify-content:center}
+.bk-pay:disabled{opacity:.45;cursor:not-allowed}
+.bk-msg{font-size:.82rem;color:var(--wine);margin:0}
+.bk-msg:empty{display:none}
+.bk-ask{align-self:flex-start;background:none;border:0;padding:0;font-size:.62rem}
+.bk-note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:var(--burgundy);color:var(--white);padding:16px 22px;max-width:min(520px,calc(100% - 30px));font-size:.88rem;line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.bk-note button{background:none;border:0;color:#E3C9CC;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;padding:0;cursor:pointer;display:block}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
 
@@ -1473,7 +1494,8 @@ footer ul a:hover{color:var(--wine)}
     'Nannies':{unit:'Per day',list:[['Anastasia','Private nanny in Courchevel, caring for your little ones at the chalet while you ski. Daytime and evening care, by the day or for your whole stay.',1,'images/site/s-anastasia.jpg'],['Julia','Private nanny on the slopes and at the chalet — playtime in the snow, chairlift outings and gentle evening routines, so the little ones have their own Alpine adventure while you ski.',1,'images/site/s-julia.jpg']]},
     'Ski instructors':{unit:'Private lessons',price:'Price on request',list:[['Elisa Vottero','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-elisa.jpg'],['Margherita Ragona','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-margherita.jpg'],['Matilde Casali','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-matilde.jpg'],['Matteo Primo','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-matteo.jpg'],['Nicolò Gatta','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-nicolo.jpg'],['Simone Cianfarani','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-simone.jpg']]},
     'Private chefs':{unit:'Per dinner',list:[['Raphaël Moreau','Private chef working in Courchevel and Val Thorens, cooking at your chalet throughout your stay. Seasonal menus planned with you before arrival — from relaxed breakfasts to candlelit dinners and celebration feasts.',1,'images/site/s-chef-raphael.jpg'],['Martin Dubois','Private chef bringing restaurant-standard cooking to your chalet table. Theatrical, flame-kissed dishes cooked in front of you, intimate tasting menus and long Alpine dinners to share.',1,'images/site/s-chef-martin.jpg'],['Chris Owen','Private chef cooking in chalets across Courchevel, Megève, Chamonix and Méribel. Warm, generous Alpine cooking — from fresh pastries at breakfast to elegant dinners for the whole party.',1,'images/site/s-chef-chris.jpg']]},
-    'Make-up':{unit:'Per session',list:[['Katerina','Make-up artist in Courchevel. Choose one of her available dates below to request a booking.',1,['images/site/s-katerina-1.jpg','images/site/s-katerina-2.jpg','images/site/s-katerina-3.jpg','images/site/s-katerina-4.jpg'],0,['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26'],[['Day make-up','€220'],['Evening make-up','€270'],['Bridal make-up','€360'],['Bridal trial','€220'],['New Year\u2019s Eve make-up','€360'],['Hair styling, soft waves','Small supplement, on request']],'From €220']]},
+    'Make-up':{unit:'Per session',list:[['Private make-up artist','Make-up artist in Courchevel, at your chalet. Choose a date and a time of day, then book and pay securely. Your artist\u2019s details are sent to you as soon as your booking is confirmed.',1,['images/site/s-makeup-1.jpg','images/site/s-makeup-2.jpg','images/site/s-makeup-3.jpg','images/site/s-makeup-4.jpg'],0,['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26'],[['Day make-up','€220'],['Evening make-up','€270'],['Bridal make-up','€360'],['Bridal trial','€220'],['New Year\u2019s Eve make-up','€360'],['Hair styling, soft waves','Small supplement, on request']],'From €220',{id:'makeup-1',svc:[['day','Day make-up',220],['evening','Evening make-up',270],['bridal','Bridal make-up',360],['trial','Bridal trial',220],['newyear','New Year\u2019s Eve make-up',360]]}]]},
+    /* Bookable provider: dates and prices must match netlify/functions/_providers.mjs (id makeup-1). The artist's name is never shown on the site. */
     'Butlers':{unit:'Per week',list:[['Miranda','Private butler for long stays, and available for the full season. Discreet house management, unpacking, reservations and seamless daily service at your chalet.',1,'images/site/s-butler-miranda.jpg'],['Jeremy','Private butler for chalet stays, from a week to the whole season. Calm, polished service — welcoming guests, running the house and taking care of every detail, day and night.',1,'images/site/s-butler-jeremy.jpg']]}
   };
   /* Photo carousel for providers with several photos: swipe, arrows or dots */
@@ -1485,24 +1507,80 @@ footer ul a:hover{color:var(--wine)}
   }
   document.getElementById('svc-grid').addEventListener('click',function(e){var b=e.target.closest('.car-b');if(!b)return;var t=b.parentNode.querySelector('.car-t');t.scrollBy({left:(b.classList.contains('next')?1:-1)*t.clientWidth,behavior:'smooth'})});
   document.getElementById('svc-grid').addEventListener('scroll',function(e){var t=e.target;if(!t.classList||!t.classList.contains('car-t'))return;var k=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.car-d i').forEach(function(d,i){d.className=i===k?'on':''})},true);
-  /* Day calendar for providers with set dates: past days drop off on their own */
+  /* Day calendar for providers with set dates: past days drop off on their own.
+     Bookable providers (p[8]) get morning/evening slots and pay in full through Stripe. */
+  var sgEl,TAKEN={},SLOTS=[['morning','Morning'],['evening','Evening']];
+  var TERMS='Cancellation: more than 7 days before your booking, full refund. 2 to 7 days before, 50% refund. Within 48 hours, no refund. If your artist has to cancel, you receive a full refund and we will do our best to find you a replacement.';
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function longDay(s){return new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
   function svcCal(c,p){
-    var t=new Date();t.setHours(0,0,0,0);
-    var ds=p[5].map(function(s){return new Date(s+'T00:00:00')}).filter(function(d){return d>=t});
+    var t=new Date();t.setHours(0,0,0,0);var bk=p[8],tk=bk?(TAKEN[bk.id]||{}):{};
+    var ds=p[5].filter(function(s){return new Date(s+'T00:00:00')>=t});
     if(!ds.length)return '<div class="cal"><p class="cal-none">New dates coming soon. Send a request and we will find a time.</p></div>';
-    var months={};ds.forEach(function(d){months[d.getFullYear()+'-'+d.getMonth()]=1});
+    var months={};ds.forEach(function(s){months[s.slice(0,7)]=1});
     return Object.keys(months).map(function(k){
-      var y=+k.split('-')[0],m=+k.split('-')[1],first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
-      var free={};ds.forEach(function(d){if(d.getFullYear()===y&&d.getMonth()===m)free[d.getDate()]=1});
+      var y=+k.slice(0,4),m=+k.slice(5)-1,first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
       var g=['Mo','Tu','We','Th','Fr','Sa','Su'].map(function(x){return '<span class="dow">'+x+'</span>'}).join('');
       for(var i=0;i<off;i++)g+='<span></span>';
-      for(var d=1;d<=n;d++){var dt=new Date(y,m,d);g+=free[d]?'<button class="d" data-day="'+esc(c+' · '+p[0]+', '+dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'" aria-label="'+dt.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+', available">'+d+'</button>':'<span class="d">'+d+'</span>'}
+      for(var d=1;d<=n;d++){var s=iso(new Date(y,m,d)),lbl=new Date(y,m,d).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+        if(ds.indexOf(s)<0){g+='<span class="d">'+d+'</span>';continue}
+        var full=bk&&(tk[s]||[]).length>=SLOTS.length;
+        g+=full?'<span class="d full" title="Fully booked">'+d+'</span>':'<button class="d" data-date="'+s+'" data-day="'+esc(c+' · '+p[0]+', '+longDay(s))+'" aria-label="'+lbl+', available">'+d+'</button>'}
       return '<div class="cal"><div class="cal-h"><b>'+first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</b><small>Available dates</small></div><div class="cal-g">'+g+'</div></div>'
-    }).join('');
+    }).join('')+(bk?'<div class="bk" data-pid="'+bk.id+'" hidden></div>':'');
   }
+  function bkPanel(box,p,date){
+    var bk=p[8],tk=(TAKEN[bk.id]||{})[date]||[];
+    box.innerHTML='<p class="bk-day">'+longDay(date)+'</p>'+
+      '<div class="bk-slots">'+SLOTS.map(function(x){var off=tk.indexOf(x[0])>=0;return '<button type="button" class="bk-slot" data-slot="'+x[0]+'"'+(off?' disabled':'')+'>'+x[1]+(off?'<small>Booked</small>':'')+'</button>'}).join('')+'</div>'+
+      '<label class="bk-l">Service<select class="bk-svc">'+bk.svc.map(function(s){return '<option value="'+s[0]+'" data-eur="'+s[2]+'">'+esc(s[1])+' — €'+s[2]+'</option>'}).join('')+'</select></label>'+
+      '<p class="bk-terms">'+TERMS+'</p>'+
+      '<label class="bk-ok"><input type="checkbox" class="bk-agree"> I agree to the cancellation terms</label>'+
+      '<button type="button" class="book bk-pay" disabled>Book &amp; pay</button>'+
+      '<p class="bk-msg" role="status"></p>'+
+      '<button type="button" class="bk-ask more">Prefer to ask first? Send an enquiry</button>';
+    box.hidden=false;box.setAttribute('data-date',date);bkSync(box);
+  }
+  function bkSync(box){
+    var slot=box.querySelector('.bk-slot.sel'),o=box.querySelector('.bk-svc').selectedOptions[0],ok=box.querySelector('.bk-agree').checked,b=box.querySelector('.bk-pay');
+    b.innerHTML='Book &amp; pay €'+o.getAttribute('data-eur');b.disabled=!(slot&&ok);
+  }
+  function bkReq(p,box){var r={provider:p[8].id,date:box.getAttribute('data-date'),slot:box.querySelector('.bk-slot.sel').getAttribute('data-slot'),service:box.querySelector('.bk-svc').value,token:Math.random().toString(36).slice(2)+Date.now().toString(36)};
+    try{sessionStorage.setItem('sqhold:'+r.provider+'/'+r.date+'/'+r.slot,r.token)}catch(e){}return r}
+  function loadTaken(c){
+    (SV[c].list||[]).forEach(function(p){if(!p[8])return;
+      fetch('/api/availability?provider='+encodeURIComponent(p[8].id)).then(function(r){return r.ok?r.json():null}).then(function(j){
+        if(!j)return;TAKEN[p[8].id]=j.taken||{};var cur=tabs.querySelector('[aria-selected="true"]');if(cur&&cur.getAttribute('data-cat')===c)showCat(c,1);
+      }).catch(function(){});
+    });
+  }
+  sgEl=document.getElementById('svc-grid');
+  sgEl.addEventListener('click',function(e){
+    var box=e.target.closest('.bk'),pv=e.target.closest('.pv');if(!pv)return;
+    var cat=tabs.querySelector('[aria-selected="true"]').getAttribute('data-cat'),idx=[].indexOf.call(sgEl.children,pv),p=SV[cat].list[idx];
+    var day=e.target.closest('button.d');
+    if(day){pv.querySelectorAll('.d.sel').forEach(function(x){x.classList.remove('sel')});day.classList.add('sel');
+      if(p&&p[8]){bkPanel(pv.querySelector('.bk'),p,day.getAttribute('data-date'));pv.querySelector('.bk').scrollIntoView({behavior:'smooth',block:'nearest'})}
+      else{document.getElementById('f-msg').value=day.getAttribute('data-day')+'. Number of guests: ';openDr('Booking a stay or service')}
+      return}
+    if(!box)return;
+    var sl=e.target.closest('.bk-slot');
+    if(sl&&!sl.disabled){box.querySelectorAll('.bk-slot').forEach(function(x){x.classList.toggle('sel',x===sl)});bkSync(box);return}
+    if(e.target.closest('.bk-ask')){var s0=box.querySelector('.bk-slot.sel');document.getElementById('f-msg').value=cat+' · '+p[0]+', '+longDay(box.getAttribute('data-date'))+(s0?', '+s0.textContent:'')+'. Service: '+box.querySelector('.bk-svc').selectedOptions[0].textContent.split(' — ')[0]+'. ';openDr('Booking a stay or service');return}
+    var pay=e.target.closest('.bk-pay');
+    if(pay&&!pay.disabled){
+      var msg=box.querySelector('.bk-msg');pay.disabled=true;pay.textContent='Opening secure payment…';msg.textContent='';
+      fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(bkReq(p,box))})
+        .then(function(r){return r.json().then(function(j){return [r.ok,j]})})
+        .then(function(a){if(a[0]&&a[1].url){location.href=a[1].url;return}msg.textContent=(a[1]&&a[1].error)||'Something went wrong. Please try again.';bkSync(box);loadTaken(cat)})
+        .catch(function(){msg.textContent='Payment could not be started. Please try again or send us an enquiry.';bkSync(box)});
+    }
+  });
+  sgEl.addEventListener('change',function(e){var box=e.target.closest('.bk');if(box)bkSync(box)});
   var CATS=Object.keys(SV),tabs=document.getElementById('tabs'),sg=document.getElementById('svc-grid');
   tabs.innerHTML=CATS.map(function(c,i){return '<button role="tab" aria-selected="'+(i===0)+'" data-cat="'+c+'">'+c+'</button>'}).join('');
-  function showCat(c){
+  function showCat(c,noFetch){
+    if(!noFetch)setTimeout(function(){loadTaken(c)},0);
     tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-cat')===c)});
     var hb=document.getElementById('heli-block'),isH=c==='Helicopter';hb.hidden=!isH;sg.hidden=isH;
     var v=SV[c],L=v.list,one=L.length===1;
@@ -1510,10 +1588,16 @@ footer ul a:hover{color:var(--wine)}
     sg.innerHTML=L.map(function(p){return '<div class="pv">'+(Array.isArray(p[3])?svcCar(p):'<div class="ph">'+(p[3]?'<img src="'+p[3]+'" alt="'+esc(p[0])+'" loading="lazy" decoding="async" style="object-position:'+(p[0]==='Anastasia'?'70% 60%':p[0]==='Julia'?'80% 70%':p[0]==='Raphaël Moreau'?'49% 50%':p[0]==='Elisa Vottero'?'22% 35%':p[0]==='Matilde Casali'?'50% 25%':/^(Margherita|Matteo|Nicol|Simone)/.test(p[0])?'50% 25%':p[0]==='Martin Dubois'?'70% 50%':p[0]==='Chris Owen'?'40% 50%':p[0]==='Miranda'?'45% 50%':p[0]==='Jeremy'?'52% 50%':'50% 35%')+'">':'<span>Photo · '+esc(p[0])+'</span>')+'</div>')+'<span class="kicker">'+c+(p[2]?' · Ski Queens partner':' · sample')+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>'+(p[4]?'<span class="perk">'+esc(p[4])+'</span>':'')+(p[6]?'<ul class="plist">'+p[6].map(function(r){return '<li><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>'}).join('')+'</ul>':'')+'<div class="row"><span class="from">'+(p[7]?esc(p[7])+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':c==='Helicopter'?(v.price||'From £ —')+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':'Price on request')+'</span>'+(p[0]==='Helicopter Services'?'<a class="more" href="#helicopter">View &amp; request</a>':'<button class="more" data-req="'+esc(c+' · '+p[0])+'">Request</button>')+'</div>'+(p[5]?svcCal(c,p):'')+'</div>'}).join('');
   }
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)showCat(b.getAttribute('data-cat'))});
-  sg.addEventListener('click',function(e){var b=e.target.closest('[data-day]');if(!b)return;sg.querySelectorAll('.d.sel').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');document.getElementById('f-msg').value=b.getAttribute('data-day')+'. Number of guests: ';openDr('Booking a stay or service')});
   sg.addEventListener('click',function(e){var b=e.target.closest('[data-req]');if(!b)return;document.getElementById('f-msg').value=b.getAttribute('data-req')+'. Dates: ';openDr('Booking a stay or service')});
   document.querySelectorAll('.card[data-cat]').forEach(function(a){a.addEventListener('click',function(){showCat(a.getAttribute('data-cat'))})});
   showCat('Helicopter');
+  (function(){var q=new URLSearchParams(location.search).get('booking');if(!q)return;
+    var t=q==='success'?'Thank you — your booking is confirmed and paid. A receipt is on its way, and we will send you your artist\u2019s details shortly.':q==='cancelled'?'Your payment was not completed, so nothing has been charged. You are welcome to choose a slot again whenever you are ready.':'';
+    if(!t)return;var n=document.createElement('div');n.className='bk-note';n.setAttribute('role','status');n.innerHTML=t+'<button type="button">Close</button>';n.querySelector('button').onclick=function(){n.remove()};document.body.appendChild(n);
+    var k=new URLSearchParams(location.search).get('k');if(q==='cancelled'&&k){var tok=null;try{tok=sessionStorage.getItem('sqhold:'+k)}catch(e){}
+      if(tok)fetch('/api/release',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:k,token:tok})}).then(function(){showCat('Make-up')}).catch(function(){})}
+    try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+    if(q==='success')showCat('Make-up');})();
   document.querySelectorAll('[data-cat-link]').forEach(function(a){a.addEventListener('click',function(){showCat(a.getAttribute('data-cat-link'))})});
 
   /* Brand partners, from the Ski Queens Brand Partners page */
