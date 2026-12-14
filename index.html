@@ -400,6 +400,31 @@ footer ul a:hover{color:var(--wine)}
 .pv p{font-size:.88rem;line-height:1.65}
 .pv .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
 .pv .from{font-family:var(--display);font-size:1.1rem;color:var(--wine)}
+/* service price list */
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.plist b{font-weight:400;font-family:var(--display);font-size:1.05rem;color:var(--wine);text-align:right}
+/* service photo carousel */
+.car{position:relative;overflow:hidden}
+.car-t{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car-t::-webkit-scrollbar{display:none}
+.ph .car-t img{position:static;flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:50% 30%;scroll-snap-align:start}
+.car-b{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--burgundy);font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.car-b.prev{left:10px}.car-b.next{right:10px}
+.car-d{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.car-d i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
+.car-d i.on{background:#fff}
+/* service day calendar */
+.cal{border-top:1px solid var(--line);padding-top:14px;margin-top:4px;max-width:440px}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.cal-h b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--ink)}
+.cal-h small{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-g .dow{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-align:center;padding-bottom:4px}
+.cal-g .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:#B5ABA3;font-family:var(--sans)}
+.cal-g button.d{border:1px solid var(--burgundy);background:var(--white);color:var(--burgundy);cursor:pointer;padding:0}
+.cal-g button.d:hover,.cal-g button.d.sel{background:var(--burgundy);color:var(--white)}
+.cal-none{font-size:.82rem;color:var(--soft)}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
 
@@ -1448,8 +1473,33 @@ footer ul a:hover{color:var(--wine)}
     'Nannies':{unit:'Per day',list:[['Anastasia','Private nanny in Courchevel, caring for your little ones at the chalet while you ski. Daytime and evening care, by the day or for your whole stay.',1,'images/site/s-anastasia.jpg'],['Julia','Private nanny on the slopes and at the chalet — playtime in the snow, chairlift outings and gentle evening routines, so the little ones have their own Alpine adventure while you ski.',1,'images/site/s-julia.jpg']]},
     'Ski instructors':{unit:'Private lessons',price:'Price on request',list:[['Elisa Vottero','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-elisa.jpg'],['Margherita Ragona','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-margherita.jpg'],['Matilde Casali','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-matilde.jpg'],['Matteo Primo','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-matteo.jpg'],['Nicolò Gatta','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-nicolo.jpg'],['Simone Cianfarani','Private ski instructor in Courchevel, for every level — from first turns to off-piste, for adults and children.',1,'images/site/s-instr-simone.jpg']]},
     'Private chefs':{unit:'Per dinner',list:[['Raphaël Moreau','Private chef working in Courchevel and Val Thorens, cooking at your chalet throughout your stay. Seasonal menus planned with you before arrival — from relaxed breakfasts to candlelit dinners and celebration feasts.',1,'images/site/s-chef-raphael.jpg'],['Martin Dubois','Private chef bringing restaurant-standard cooking to your chalet table. Theatrical, flame-kissed dishes cooked in front of you, intimate tasting menus and long Alpine dinners to share.',1,'images/site/s-chef-martin.jpg'],['Chris Owen','Private chef cooking in chalets across Courchevel, Megève, Chamonix and Méribel. Warm, generous Alpine cooking — from fresh pastries at breakfast to elegant dinners for the whole party.',1,'images/site/s-chef-chris.jpg']]},
+    'Make-up':{unit:'Per session',list:[['Katerina','Make-up artist in Courchevel. Choose one of her available dates below to request a booking.',1,['images/site/s-katerina-1.jpg','images/site/s-katerina-2.jpg','images/site/s-katerina-3.jpg','images/site/s-katerina-4.jpg'],0,['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26'],[['Day make-up','€216'],['Evening make-up','€264'],['Bridal make-up','€360'],['Bridal trial','€216'],['New Year\u2019s Eve make-up','€360'],['Hair styling, soft waves','Small supplement, on request']],'From €216']]},
     'Butlers':{unit:'Per week',list:[['Miranda','Private butler for long stays, and available for the full season. Discreet house management, unpacking, reservations and seamless daily service at your chalet.',1,'images/site/s-butler-miranda.jpg'],['Jeremy','Private butler for chalet stays, from a week to the whole season. Calm, polished service — welcoming guests, running the house and taking care of every detail, day and night.',1,'images/site/s-butler-jeremy.jpg']]}
   };
+  /* Photo carousel for providers with several photos: swipe, arrows or dots */
+  function svcCar(p){
+    var n=p[3].length;
+    return '<div class="ph car"><div class="car-t">'+p[3].map(function(s,i){return '<img src="'+s+'" alt="'+esc(p[0])+' – photo '+(i+1)+' of '+n+'" loading="lazy" decoding="async">'}).join('')+'</div>'+
+      '<button class="car-b prev" aria-label="Previous photo">&#8249;</button><button class="car-b next" aria-label="Next photo">&#8250;</button>'+
+      '<div class="car-d">'+p[3].map(function(s,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></div>';
+  }
+  document.getElementById('svc-grid').addEventListener('click',function(e){var b=e.target.closest('.car-b');if(!b)return;var t=b.parentNode.querySelector('.car-t');t.scrollBy({left:(b.classList.contains('next')?1:-1)*t.clientWidth,behavior:'smooth'})});
+  document.getElementById('svc-grid').addEventListener('scroll',function(e){var t=e.target;if(!t.classList||!t.classList.contains('car-t'))return;var k=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.car-d i').forEach(function(d,i){d.className=i===k?'on':''})},true);
+  /* Day calendar for providers with set dates: past days drop off on their own */
+  function svcCal(c,p){
+    var t=new Date();t.setHours(0,0,0,0);
+    var ds=p[5].map(function(s){return new Date(s+'T00:00:00')}).filter(function(d){return d>=t});
+    if(!ds.length)return '<div class="cal"><p class="cal-none">New dates coming soon. Send a request and we will find a time.</p></div>';
+    var months={};ds.forEach(function(d){months[d.getFullYear()+'-'+d.getMonth()]=1});
+    return Object.keys(months).map(function(k){
+      var y=+k.split('-')[0],m=+k.split('-')[1],first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
+      var free={};ds.forEach(function(d){if(d.getFullYear()===y&&d.getMonth()===m)free[d.getDate()]=1});
+      var g=['Mo','Tu','We','Th','Fr','Sa','Su'].map(function(x){return '<span class="dow">'+x+'</span>'}).join('');
+      for(var i=0;i<off;i++)g+='<span></span>';
+      for(var d=1;d<=n;d++){var dt=new Date(y,m,d);g+=free[d]?'<button class="d" data-day="'+esc(c+' · '+p[0]+', '+dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'" aria-label="'+dt.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+', available">'+d+'</button>':'<span class="d">'+d+'</span>'}
+      return '<div class="cal"><div class="cal-h"><b>'+first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</b><small>Available dates</small></div><div class="cal-g">'+g+'</div></div>'
+    }).join('');
+  }
   var CATS=Object.keys(SV),tabs=document.getElementById('tabs'),sg=document.getElementById('svc-grid');
   tabs.innerHTML=CATS.map(function(c,i){return '<button role="tab" aria-selected="'+(i===0)+'" data-cat="'+c+'">'+c+'</button>'}).join('');
   function showCat(c){
@@ -1457,9 +1507,10 @@ footer ul a:hover{color:var(--wine)}
     var hb=document.getElementById('heli-block'),isH=c==='Helicopter';hb.hidden=!isH;sg.hidden=isH;
     var v=SV[c],L=v.list,one=L.length===1;
     sg.style.gridTemplateColumns=one?'minmax(0,720px)':'';sg.style.justifyContent=one?'center':'';
-    sg.innerHTML=L.map(function(p){return '<div class="pv"><div class="ph">'+(p[3]?'<img src="'+p[3]+'" alt="'+esc(p[0])+'" loading="lazy" decoding="async" style="object-position:'+(p[0]==='Anastasia'?'70% 60%':p[0]==='Julia'?'80% 70%':p[0]==='Raphaël Moreau'?'49% 50%':p[0]==='Elisa Vottero'?'22% 35%':p[0]==='Matilde Casali'?'50% 25%':/^(Margherita|Matteo|Nicol|Simone)/.test(p[0])?'50% 25%':p[0]==='Martin Dubois'?'70% 50%':p[0]==='Chris Owen'?'40% 50%':p[0]==='Miranda'?'45% 50%':p[0]==='Jeremy'?'52% 50%':'50% 35%')+'">':'<span>Photo · '+esc(p[0])+'</span>')+'</div><span class="kicker">'+c+(p[2]?' · Ski Queens partner':' · sample')+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>'+(p[4]?'<span class="perk">'+esc(p[4])+'</span>':'')+'<div class="row"><span class="from">'+(c==='Helicopter'?(v.price||'From £ —')+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':'Price on request')+'</span>'+(p[0]==='Helicopter Services'?'<a class="more" href="#helicopter">View &amp; request</a>':'<button class="more" data-req="'+esc(c+' · '+p[0])+'">Request</button>')+'</div></div>'}).join('');
+    sg.innerHTML=L.map(function(p){return '<div class="pv">'+(Array.isArray(p[3])?svcCar(p):'<div class="ph">'+(p[3]?'<img src="'+p[3]+'" alt="'+esc(p[0])+'" loading="lazy" decoding="async" style="object-position:'+(p[0]==='Anastasia'?'70% 60%':p[0]==='Julia'?'80% 70%':p[0]==='Raphaël Moreau'?'49% 50%':p[0]==='Elisa Vottero'?'22% 35%':p[0]==='Matilde Casali'?'50% 25%':/^(Margherita|Matteo|Nicol|Simone)/.test(p[0])?'50% 25%':p[0]==='Martin Dubois'?'70% 50%':p[0]==='Chris Owen'?'40% 50%':p[0]==='Miranda'?'45% 50%':p[0]==='Jeremy'?'52% 50%':'50% 35%')+'">':'<span>Photo · '+esc(p[0])+'</span>')+'</div>')+'<span class="kicker">'+c+(p[2]?' · Ski Queens partner':' · sample')+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>'+(p[4]?'<span class="perk">'+esc(p[4])+'</span>':'')+(p[6]?'<ul class="plist">'+p[6].map(function(r){return '<li><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>'}).join('')+'</ul>':'')+'<div class="row"><span class="from">'+(p[7]?esc(p[7])+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':c==='Helicopter'?(v.price||'From £ —')+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':'Price on request')+'</span>'+(p[0]==='Helicopter Services'?'<a class="more" href="#helicopter">View &amp; request</a>':'<button class="more" data-req="'+esc(c+' · '+p[0])+'">Request</button>')+'</div>'+(p[5]?svcCal(c,p):'')+'</div>'}).join('');
   }
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)showCat(b.getAttribute('data-cat'))});
+  sg.addEventListener('click',function(e){var b=e.target.closest('[data-day]');if(!b)return;sg.querySelectorAll('.d.sel').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');document.getElementById('f-msg').value=b.getAttribute('data-day')+'. Number of guests: ';openDr('Booking a stay or service')});
   sg.addEventListener('click',function(e){var b=e.target.closest('[data-req]');if(!b)return;document.getElementById('f-msg').value=b.getAttribute('data-req')+'. Dates: ';openDr('Booking a stay or service')});
   document.querySelectorAll('.card[data-cat]').forEach(function(a){a.addEventListener('click',function(){showCat(a.getAttribute('data-cat'))})});
   showCat('Helicopter');
