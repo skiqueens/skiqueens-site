@@ -10,6 +10,8 @@
 /contact          /?go=contact         301
 /features         /?go=features        301
 /helicopter       /?go=helicopter      301
+/make-up          /?go=make-up         301
+/makeup           /?go=make-up         301
 /home             /                    301
 /intro            /                    301
 /studio           /                    301

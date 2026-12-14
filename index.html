@@ -414,6 +414,11 @@ footer ul a:hover{color:var(--wine)}
 .car-d{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .car-d i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
 .car-d i.on{background:#fff}
+/* solo provider page (#make-up) */
+#page-services.solo .hero.sub,#page-services.solo .intro,#page-services.solo #tabs{display:none}
+#page-services.solo #services-list{padding-top:28px}
+.solo-back{display:none;text-align:center;margin:40px 0 10px}
+#page-services.solo .solo-back{display:block}
 /* provider highlights */
 .pv .pv-tags{font-family:var(--display);font-size:1.25rem;line-height:1.3;color:var(--wine);margin:-2px 0 0}
 .pv .pv-tags i{font-style:normal;font-size:.7rem;margin:0 10px;vertical-align:middle;color:var(--soft)}
@@ -1132,6 +1137,7 @@ details.bk-terms p{margin:6px 0 0}
     <div class="c">
       <div class="tabs" role="tablist" id="tabs"></div>
       <div class="svc-grid" id="svc-grid"></div>
+      <div class="solo-back"><a class="more" href="#services">View all Ski Queens services</a></div>
     </div>
   <section class="heli" id="heli-block" hidden>
     <div class="heli-img"><img src="images/site/h-heli-bw.jpg" alt="Arina in a white fur coat beside a Helicopter Services Group helicopter on an Alpine helipad" style="object-position:40% 45%"></div>
@@ -1724,12 +1730,13 @@ details.bk-terms p{margin:6px 0 0}
   function route(){
     var h=location.hash.slice(1), m=h.match(/^chalet-(\d\d)$/), pid=m?'page-chalets':ROUTES[h];
     document.querySelectorAll('.page').forEach(function(p){p.hidden=p.id!==pid});
+    var sp=document.getElementById('page-services');if(sp)sp.classList.toggle('solo',h==='make-up'||h==='makeup');
     mainEl.hidden=!!pid;
     if(!m)closeChalet();
     if(pid){
       var t=(h==='media'||h==='brands'||h==='ambassador')&&document.getElementById(h);
       if(h==='helicopter'){showCat('Helicopter');t=document.getElementById('tabs');}
-      if(h==='make-up'||h==='makeup'){showCat('Make-up');t=document.getElementById('tabs');}
+      if(h==='make-up'||h==='makeup'){showCat('Make-up');t=null;}
       setTimeout(function(){if(t)t.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});},0);
       if(m)openChalet(m[1]);
     } else {
