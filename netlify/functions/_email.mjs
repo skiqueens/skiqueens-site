@@ -38,7 +38,7 @@ ${row('Service', esc(b.service))}${row('Date', esc(b.date))}${row('Time', esc(b.
 ${h2('Your artist')}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF6F1"><tr><td style="padding:20px 22px;font-size:15px;line-height:1.8">
 <b style="font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:normal;color:#4A1920">${esc(a.name)}</b><br>
-${a.phone ? `Phone and WhatsApp: <a href="tel:${esc(a.phone.replace(/\s/g, ''))}" style="color:#6D1F33">${esc(a.phone)}</a><br>` : ''}${a.email ? `Email: <a href="mailto:${esc(a.email)}" style="color:#6D1F33">${esc(a.email)}</a><br>` : ''}
+${a.phone ? `Phone and WhatsApp: <a href="tel:${esc(a.phone.replace(/\s/g, ''))}" style="color:#6D1F33">${esc(a.phone)}</a><br>` : ''}
 Please contact ${esc(a.name)} directly to confirm the exact time of your appointment.
 </td></tr></table>
 ${h2('Terms and conditions')}

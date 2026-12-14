@@ -414,6 +414,34 @@ footer ul a:hover{color:var(--wine)}
 .car-d{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .car-d i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
 .car-d i.on{background:#fff}
+/* booking: mobile-first */
+.bk-step{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy)}
+.bk-step i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--burgundy);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:.62rem;letter-spacing:0}
+.cal,.bk,.bk-step{scroll-margin-top:130px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+details.bk-terms{font-size:.78rem;color:var(--soft);line-height:1.6}
+details.bk-terms summary{cursor:pointer;list-style:none;padding:6px 0}
+details.bk-terms summary::-webkit-details-marker{display:none}
+details.bk-terms p{margin:6px 0 0}
+.bk-ok{padding:6px 0;min-height:44px;align-items:center}
+.bk-ok input{width:22px;height:22px;margin:0;flex:0 0 auto}
+.bk-pay{min-height:54px;font-size:.78rem}
+.bk-slot{min-height:52px}
+.bk-svc{min-height:52px;font-size:16px}
+.svc-new{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin:34px 0 0;padding:20px 24px;background:var(--white);border:1px solid var(--line);color:var(--ink)}
+.svc-new b{font-family:var(--display);font-weight:400;font-size:1.5rem;flex:1 1 auto}
+.svc-new .kicker{flex:1 0 100%}
+@media (max-width:700px){
+  #tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:0 24px;padding:0 var(--gr) 0 var(--gl);margin-left:calc(-1 * var(--gl));margin-right:calc(-1 * var(--gr));scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;position:sticky;top:72px;z-index:20;background:var(--white);margin-bottom:28px}
+  #tabs::-webkit-scrollbar{display:none}
+  #tabs button{flex:0 0 auto;white-space:nowrap;padding:16px 0;scroll-snap-align:center}
+  .cal-g{gap:5px}
+  .cal-g .d{font-size:.86rem}
+  .svc-new{padding:18px 18px}
+}
+.bk-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;border:0;background:var(--burgundy);color:var(--white);min-height:56px;font-family:var(--sans);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(42,17,20,.35)}
+.bk-bar small{letter-spacing:.08em;opacity:.8;margin-left:8px;text-transform:none;font-size:.8rem}
+.bk-bar[hidden]{display:none}
 /* service day calendar */
 .cal{border-top:1px solid var(--line);padding-top:14px;margin-top:4px;max-width:440px}
 .cal-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
@@ -613,6 +641,7 @@ footer ul a:hover{color:var(--wine)}
         <a class="story" href="#services" data-cat-link="Ski instructors"><div class="ph"><img src="images/freeride-skier-2576.jpg" srcset="images/freeride-skier-800.jpg 800w, images/freeride-skier-1400.jpg 1400w, images/freeride-skier-2576.jpg 2576w" sizes="(max-width:860px) 100vw, 50vw" loading="lazy" decoding="async" alt="" style="object-position:50% 45%"></div><span class="kicker">Private instructors</span><h3>Ski instructors</h3><span class="more">Discover</span></a>
         <a class="story" href="#services" data-cat-link="Nannies"><div class="ph"><img src="images/site/s-anastasia.jpg" alt="Anastasia, Ski Queens nanny, with a child outside a chalet" loading="lazy" style="object-position:70% 60%"></div><span class="kicker">Anastasia</span><h3>Nannies</h3><span class="more">Discover</span></a>
       </div>
+      <a class="svc-new" href="#make-up"><span class="kicker">New · Book online</span><b>Make-up Artist in Courchevel</b><span class="more">Choose your date</span></a>
       <div class="viewall"><a class="book" href="#services">View all services</a></div>
     </div>
   </section>
@@ -1529,20 +1558,21 @@ footer ul a:hover{color:var(--wine)}
     return Object.keys(months).map(function(k){
       var y=+k.slice(0,4),m=+k.slice(5)-1,first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
       var g=['Mo','Tu','We','Th','Fr','Sa','Su'].map(function(x){return '<span class="dow">'+x+'</span>'}).join('');
-      for(var i=0;i<off;i++)g+='<span></span>';
-      for(var d=1;d<=n;d++){var s=iso(new Date(y,m,d)),lbl=new Date(y,m,d).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+      var start=1;if(y===t.getFullYear()&&m===t.getMonth()){var wk=Math.floor((t.getDate()-1+off)/7);start=wk*7-off+1;}
+      if(start<=1){for(var i=0;i<off;i++)g+='<span></span>';start=1}
+      for(var d=start;d<=n;d++){var s=iso(new Date(y,m,d)),lbl=new Date(y,m,d).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
         if(ds.indexOf(s)<0){g+='<span class="d">'+d+'</span>';continue}
         var full=bk&&(tk[s]||[]).length>=slotsFor(bk,s).length;
         g+=full?'<span class="d full" title="Fully booked">'+d+'</span>':'<button class="d" data-date="'+s+'" data-day="'+esc(c+' · '+p[0]+', '+longDay(s))+'" aria-label="'+lbl+', available">'+d+'</button>'}
-      return '<div class="cal"><div class="cal-h"><b>'+first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</b><small>Available dates</small></div><div class="cal-g">'+g+'</div></div>'
+      return '<div class="cal">'+(bk&&k===Object.keys(months)[0]?'<p class="bk-step"><i>1</i>Choose a date</p>':'')+'<div class="cal-h"><b>'+first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</b><small>Available dates</small></div><div class="cal-g">'+g+'</div></div>'
     }).join('')+(bk?'<div class="bk" data-pid="'+bk.id+'" hidden></div>':'');
   }
   function bkPanel(box,p,date){
     var bk=p[8],tk=(TAKEN[bk.id]||{})[date]||[];
-    box.innerHTML='<p class="bk-day">'+longDay(date)+'</p>'+
+    box.innerHTML='<p class="bk-day">'+longDay(date)+'</p>'+'<p class="bk-step"><i>2</i>Choose a time</p>'+
       '<div class="bk-slots'+(slotsFor(bk,date).length===1?' one':'')+'">'+slotsFor(bk,date).map(function(x){var off=tk.indexOf(x[0])>=0;return '<button type="button" class="bk-slot" data-slot="'+x[0]+'"'+(off?' disabled':'')+'>'+x[1]+(off?'<small>Booked</small>':'')+'</button>'}).join('')+'</div>'+
-      '<label class="bk-l">Service<select class="bk-svc">'+bk.svc.map(function(s){return '<option value="'+s[0]+'" data-eur="'+s[2]+'">'+esc(s[1])+' — €'+s[2]+'</option>'}).join('')+'</select></label>'+
-      '<p class="bk-terms">'+TERMS+'</p>'+
+      '<p class="bk-step"><i>3</i>Choose your service</p><label class="bk-l"><span class="sr">Service</span><select class="bk-svc">'+bk.svc.map(function(s){return '<option value="'+s[0]+'" data-eur="'+s[2]+'">'+esc(s[1])+' — €'+s[2]+'</option>'}).join('')+'</select></label>'+
+      '<details class="bk-terms"><summary>Free cancellation up to 7 days before · <u>Terms</u></summary><p>'+TERMS+'</p></details>'+
       '<label class="bk-ok"><input type="checkbox" class="bk-agree"> I agree to the cancellation terms</label>'+
       '<button type="button" class="book bk-pay" disabled>Book &amp; pay</button>'+
       '<p class="bk-msg" role="status"></p>'+
@@ -1568,12 +1598,13 @@ footer ul a:hover{color:var(--wine)}
     var cat=tabs.querySelector('[aria-selected="true"]').getAttribute('data-cat'),idx=[].indexOf.call(sgEl.children,pv),p=SV[cat].list[idx];
     var day=e.target.closest('button.d');
     if(day){pv.querySelectorAll('.d.sel').forEach(function(x){x.classList.remove('sel')});day.classList.add('sel');
-      if(p&&p[8]){bkPanel(pv.querySelector('.bk'),p,day.getAttribute('data-date'));pv.querySelector('.bk').scrollIntoView({behavior:'smooth',block:'nearest'})}
+      if(p&&p[8]){bkPanel(pv.querySelector('.bk'),p,day.getAttribute('data-date'));pv.querySelector('.bk').scrollIntoView({behavior:'smooth',block:'start'})}
       else{document.getElementById('f-msg').value=day.getAttribute('data-day')+'. Number of guests: ';openDr('Booking a stay or service')}
       return}
+    if(e.target.closest('.bk-go')){var cl=pv.querySelector('.cal');if(cl)cl.scrollIntoView({behavior:'smooth',block:'start'});return}
     if(!box)return;
     var sl=e.target.closest('.bk-slot');
-    if(sl&&!sl.disabled){box.querySelectorAll('.bk-slot').forEach(function(x){x.classList.toggle('sel',x===sl)});bkSync(box);return}
+    if(sl&&!sl.disabled){box.querySelectorAll('.bk-slot').forEach(function(x){x.classList.toggle('sel',x===sl)});bkSync(box);if(window.innerWidth<700){var st=box.querySelectorAll('.bk-step')[1];if(st)st.scrollIntoView({behavior:'smooth',block:'start'})}return}
     if(e.target.closest('.bk-ask')){var s0=box.querySelector('.bk-slot.sel');document.getElementById('f-msg').value=cat+' · '+p[0]+', '+longDay(box.getAttribute('data-date'))+(s0?', '+s0.textContent:'')+'. Service: '+box.querySelector('.bk-svc').selectedOptions[0].textContent.split(' — ')[0]+'. ';openDr('Booking a stay or service');return}
     var pay=e.target.closest('.bk-pay');
     if(pay&&!pay.disabled){
@@ -1585,17 +1616,33 @@ footer ul a:hover{color:var(--wine)}
     }
   });
   sgEl.addEventListener('change',function(e){var box=e.target.closest('.bk');if(box)bkSync(box)});
+  /* Phones: a 'Book now' bar stays at the bottom until the calendar or booking panel is on screen */
+  var bar=document.createElement('button');bar.type='button';bar.className='bk-bar';bar.hidden=true;document.body.appendChild(bar);
+  function barCheck(){
+    var pv=sgEl.querySelector('.pv'),cal=sgEl.querySelector('.cal'),bx=sgEl.querySelector('.bk');
+    var page=document.getElementById('page-services');
+    if(window.innerWidth>=700||!cal||!pv||sgEl.hidden||(page&&page.hidden)||!pv.querySelector('.bk')){bar.hidden=true;return}
+    var vh=window.innerHeight,r=pv.getBoundingClientRect(),c=cal.getBoundingClientRect(),b=bx&&!bx.hidden?bx.getBoundingClientRect():null;
+    var inCard=r.top<vh&&r.bottom>0,calSeen=c.top<vh-60&&(b?b.bottom:c.bottom)>80;
+    var cat=tabs.querySelector('[aria-selected="true"]'),p=cat&&SV[cat.getAttribute('data-cat')].list[0];
+    bar.innerHTML='Book now'+(p&&p[7]?' <small>'+esc(p[7])+'</small>':'');
+    bar.hidden=!(inCard&&!calSeen);
+  }
+  bar.addEventListener('click',function(){var cal=sgEl.querySelector('.cal');if(cal)cal.scrollIntoView({behavior:'smooth',block:'start'})});
+  window.addEventListener('scroll',barCheck,{passive:true});window.addEventListener('resize',barCheck);window.addEventListener('hashchange',function(){setTimeout(barCheck,50)});
+  setInterval(barCheck,800);
   var CATS=Object.keys(SV),tabs=document.getElementById('tabs'),sg=document.getElementById('svc-grid');
   tabs.innerHTML=CATS.map(function(c,i){return '<button role="tab" aria-selected="'+(i===0)+'" data-cat="'+c+'">'+c+'</button>'}).join('');
   function showCat(c,noFetch){
     if(!noFetch)setTimeout(function(){loadTaken(c)},0);
     tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-cat')===c)});
+    var ab=tabs.querySelector('[aria-selected="true"]');if(ab&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollLeft=ab.offsetLeft-(tabs.clientWidth-ab.offsetWidth)/2;
     var hb=document.getElementById('heli-block'),isH=c==='Helicopter';hb.hidden=!isH;sg.hidden=isH;
     var v=SV[c],L=v.list,one=L.length===1;
     sg.style.gridTemplateColumns=one?'minmax(0,720px)':'';sg.style.justifyContent=one?'center':'';
-    sg.innerHTML=L.map(function(p){return '<div class="pv">'+(Array.isArray(p[3])?svcCar(p):'<div class="ph">'+(p[3]?'<img src="'+p[3]+'" alt="'+esc(p[0])+'" loading="lazy" decoding="async" style="object-position:'+(p[0]==='Anastasia'?'70% 60%':p[0]==='Julia'?'80% 70%':p[0]==='Raphaël Moreau'?'49% 50%':p[0]==='Elisa Vottero'?'22% 35%':p[0]==='Matilde Casali'?'50% 25%':/^(Margherita|Matteo|Nicol|Simone)/.test(p[0])?'50% 25%':p[0]==='Martin Dubois'?'70% 50%':p[0]==='Chris Owen'?'40% 50%':p[0]==='Miranda'?'45% 50%':p[0]==='Jeremy'?'52% 50%':'50% 35%')+'">':'<span>Photo · '+esc(p[0])+'</span>')+'</div>')+'<span class="kicker">'+c+(p[2]?' · Ski Queens partner':' · sample')+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>'+(p[4]?'<span class="perk">'+esc(p[4])+'</span>':'')+(p[6]?'<ul class="plist">'+p[6].map(function(r){return '<li><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>'}).join('')+'</ul>':'')+'<div class="row"><span class="from">'+(p[7]?esc(p[7])+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':c==='Helicopter'?(v.price||'From £ —')+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':'Price on request')+'</span>'+(p[0]==='Helicopter Services'?'<a class="more" href="#helicopter">View &amp; request</a>':'<button class="more" data-req="'+esc(c+' · '+p[0])+'">Request</button>')+'</div>'+(p[5]?svcCal(c,p):'')+'</div>'}).join('');
+    sg.innerHTML=L.map(function(p){return '<div class="pv">'+(Array.isArray(p[3])?svcCar(p):'<div class="ph">'+(p[3]?'<img src="'+p[3]+'" alt="'+esc(p[0])+'" loading="lazy" decoding="async" style="object-position:'+(p[0]==='Anastasia'?'70% 60%':p[0]==='Julia'?'80% 70%':p[0]==='Raphaël Moreau'?'49% 50%':p[0]==='Elisa Vottero'?'22% 35%':p[0]==='Matilde Casali'?'50% 25%':/^(Margherita|Matteo|Nicol|Simone)/.test(p[0])?'50% 25%':p[0]==='Martin Dubois'?'70% 50%':p[0]==='Chris Owen'?'40% 50%':p[0]==='Miranda'?'45% 50%':p[0]==='Jeremy'?'52% 50%':'50% 35%')+'">':'<span>Photo · '+esc(p[0])+'</span>')+'</div>')+'<span class="kicker">'+c+(p[2]?' · Ski Queens partner':' · sample')+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>'+(p[4]?'<span class="perk">'+esc(p[4])+'</span>':'')+(p[6]?'<ul class="plist">'+p[6].map(function(r){return '<li><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>'}).join('')+'</ul>':'')+'<div class="row"><span class="from">'+(p[7]?esc(p[7])+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':c==='Helicopter'?(v.price||'From £ —')+' <small style="font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">'+v.unit+'</small>':'Price on request')+'</span>'+(p[0]==='Helicopter Services'?'<a class="more" href="#helicopter">View &amp; request</a>':p[8]?'<button class="more bk-go" type="button">Book now</button>':'<button class="more" data-req="'+esc(c+' · '+p[0])+'">Request</button>')+'</div>'+(p[5]?svcCal(c,p):'')+'</div>'}).join('');
   }
-  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)showCat(b.getAttribute('data-cat'))});
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;showCat(b.getAttribute('data-cat'));try{b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}catch(x){}if(window.innerWidth<700&&tabs.getBoundingClientRect().top<0)tabs.scrollIntoView({behavior:'smooth'})});
   sg.addEventListener('click',function(e){var b=e.target.closest('[data-req]');if(!b)return;document.getElementById('f-msg').value=b.getAttribute('data-req')+'. Dates: ';openDr('Booking a stay or service')});
   document.querySelectorAll('.card[data-cat]').forEach(function(a){a.addEventListener('click',function(){showCat(a.getAttribute('data-cat'))})});
   showCat('Helicopter');
@@ -1660,7 +1707,7 @@ footer ul a:hover{color:var(--wine)}
     function fail(){if(done)return;done=true;btn.disabled=false;btn.textContent='Send message';m.textContent='Your message could not be sent. Please try again, or message us on Instagram @skiqueens.'}
     var ctl=window.AbortController?new AbortController():null;setTimeout(function(){if(ctl)ctl.abort()},15000);
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString(),signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;ok()}).catch(fail)})})();
-  var ROUTES={'chalets':'page-chalets','services':'page-services','brand-partners':'page-brands','media':'page-brands','ambassador':'page-brands','features':'page-features','helicopter':'page-services','brands':'page-brands','partners':'page-partners','press':'page-press','contact':'page-contact','privacy':'page-privacy','cookies':'page-cookies','terms':'page-terms','legal':'page-legal'};
+  var ROUTES={'chalets':'page-chalets','services':'page-services','brand-partners':'page-brands','media':'page-brands','ambassador':'page-brands','features':'page-features','helicopter':'page-services','make-up':'page-services','makeup':'page-services','brands':'page-brands','partners':'page-partners','press':'page-press','contact':'page-contact','privacy':'page-privacy','cookies':'page-cookies','terms':'page-terms','legal':'page-legal'};
   function route(){
     var h=location.hash.slice(1), m=h.match(/^chalet-(\d\d)$/), pid=m?'page-chalets':ROUTES[h];
     document.querySelectorAll('.page').forEach(function(p){p.hidden=p.id!==pid});
@@ -1669,6 +1716,7 @@ footer ul a:hover{color:var(--wine)}
     if(pid){
       var t=(h==='media'||h==='brands'||h==='ambassador')&&document.getElementById(h);
       if(h==='helicopter'){showCat('Helicopter');t=document.getElementById('tabs');}
+      if(h==='make-up'||h==='makeup'){showCat('Make-up');t=document.getElementById('tabs');}
       setTimeout(function(){if(t)t.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});},0);
       if(m)openChalet(m[1]);
     } else {

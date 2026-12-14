@@ -6,7 +6,7 @@ export const PROVIDERS = {
     name: 'Katerina', // internal only — never shown to guests
     public: 'your Ski Queens make-up artist',
     // Shared with the client only in the confirmation email after payment.
-    contact: { name: 'Katerina', phone: '', email: '' }, // TODO: add her phone number and email
+    contact: { name: 'Katerina', phone: '', email: 'aretinskaya9126@gmail.com' }, // TODO: add her phone number
     category: 'Make-up',
     dates: ['2026-12-14','2026-12-15','2026-12-16','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-31'],
     slots: { morning: 'Morning', evening: 'Evening' },
