@@ -12,6 +12,9 @@ export const PROVIDERS = {
     slots: { morning: 'Morning', evening: 'Evening' },
     // Dates with their own slots instead of morning/evening.
     slotsByDate: { '2026-12-31': { '1800': '18:00' } },
+    // 31 December is New Year's Eve make-up only, and NYE is only on 31 December.
+    servicesByDate: { '2026-12-31': ['newyear'] },
+    onlyOn: { newyear: '2026-12-31' },
     services: {
       day:      { name: 'Day make-up',             amount: 22000 },
       evening:  { name: 'Evening make-up',         amount: 27000 },

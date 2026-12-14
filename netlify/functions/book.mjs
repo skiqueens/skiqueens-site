@@ -12,6 +12,8 @@ export default async (req) => {
   if (!slots[b.slot]) return json({ error: 'Please choose a time.' }, 400);
   const svc = p.services[b.service];
   if (!svc) return json({ error: 'Please choose a service.' }, 400);
+  const only = p.servicesByDate && p.servicesByDate[b.date];
+  if ((only && !only.includes(b.service)) || (p.onlyOn && p.onlyOn[b.service] && p.onlyOn[b.service] !== b.date)) return json({ error: 'This service is not available on that date.' }, 400);
 
   const store = getStore('bookings');
   const key = `${b.provider}/${b.date}/${b.slot}`;
